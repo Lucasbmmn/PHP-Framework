@@ -1,0 +1,15 @@
+includes:
+    - phar://phpstan.phar/conf/bleedingEdge.neon
+
+parameters:
+    level: max
+
+    paths:
+        - src
+        - tests
+        - bin
+
+    tmpDir: var/cache/phpstan
+
+    checkUninitializedProperties: true
+    checkExplicitMixedMissingReturn: true

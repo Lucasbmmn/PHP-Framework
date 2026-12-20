@@ -1,0 +1,75 @@
+{
+    "name": "lucasbmmn/framework",
+    "description": "Lightweight modern PHP REST API framework",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Lucas BAMBI--MONOT"
+        }
+    ],
+    "require": {
+        "php": ">=8.5",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-pdo": "*",
+        "guzzlehttp/guzzle": "^7.16",
+        "guzzlehttp/psr7": "^2.13",
+        "monolog/monolog": "^3.12",
+        "nikic/fast-route": "^1.3",
+        "php-di/php-di": "^7.1",
+        "psr/clock": "^1.0",
+        "psr/container": "^2.0",
+        "psr/http-factory": "^1.1",
+        "psr/http-message": "^2.0",
+        "psr/http-server-handler": "^1.0",
+        "psr/http-server-middleware": "^1.0",
+        "psr/simple-cache": "^3.0",
+        "smarty/smarty": "^5.8"
+    },
+    "replace": {
+        "symfony/polyfill-ctype": "*",
+        "symfony/polyfill-mbstring": "*",
+        "symfony/polyfill-php80": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lucasbmmn\\Framework\\": "src/"
+        }
+    },
+    "require-dev": {
+        "php-cs-fixer/shim": "^3.95",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.3",
+        "phpstan/phpstan-phpunit": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpunit/phpunit": "^13.4"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/dump_env.php",
+        "bin/clear_cache.php"
+    ],
+    "scripts": {
+        "test": "phpunit",
+        "env:dump": "dump_env.php",
+        "cache:clear": "clear_cache.php",
+        "cache:prune": "clear_cache.php --prune",
+        "phpstan": "phpstan analyse",
+        "cs-check": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "quality": [
+            "@cs-check",
+            "@phpstan"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        }
+    }
+}
